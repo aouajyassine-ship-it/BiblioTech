@@ -24,9 +24,9 @@ CREATE TABLE prets(
     date_retour_effective DATE,
     id_adherent int not null,
     id_ouvrage int not null,
-    Foreign key(id_adherent) references adherents(id_adherent),
+    Foreign key(id_adherent) references adherents(id_adherent) ON DELETE RESTRICT,
     Foreign key(id_ouvrage) references ouvrages(id_ouvrage)
-    ON DELETE CASCADE
+    ON DELETE RESTRICT
 );
 CREATE TABLE ouvrage_categories(
     id_ouvrage int not null,
