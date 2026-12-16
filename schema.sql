@@ -112,3 +112,15 @@ INSERT INTO prets (id_pret, date_emprunt, date_retour_prevue, date_retour_effect
 (13, '2026-11-13', '2026-11-27', NULL, 3, 13),
 (14, '2026-11-14', '2026-11-28', '2026-11-27', 4, 14),
 (15, '2026-11-15', '2026-11-29', '2026-12-02', 5, 15);
+
+-- pour voir si il y a un retard de retour des livres
+
+select*from prets where date_retour_effective > date_retour_prevue
+
+-- pour voir les livres qui sont rendu
+
+select*from prets where date_retour_effective is not null
+
+-- pour voir leslivres qui ne sont pas prets
+
+select ouvrages.id_ouvrage , prets.id_ouvrage from ouvrages left join prets on ouvrages.id_ouvrage = prets.id_ouvrage where prets.id_ouvrage is NULL;
