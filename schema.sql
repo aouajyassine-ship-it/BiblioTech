@@ -121,6 +121,12 @@ select*from prets where date_retour_effective > date_retour_prevue
 
 select*from prets where date_retour_effective is not null
 
--- pour voir leslivres qui ne sont pas prets
+-- Vérifie qu’aucune donnée n’est orpheline (chaque clé étrangère pointe vers une ligne existante).
 
 select ouvrages.id_ouvrage , prets.id_ouvrage from ouvrages left join prets on ouvrages.id_ouvrage = prets.id_ouvrage where prets.id_ouvrage is NULL;
+
+SELECT ouvrage_categories.id_categorie , categories.id_categorie FROM ouvrage_categories LEFT JOIN categories ON ouvrage_categories.id_categorie = categories.id_categorie WHERE categories.id_categorie IS null;
+
+SELECT ouvrage_categories.id_ouvrage, ouvrages.id_ouvrage FROM ouvrage_categories LEFT JOIN ouvrages ON ouvrage_categories.id_ouvrage = ouvrages.id_ouvrage WHERE ouvrages.id_ouvrage IS NULL;
+
+
