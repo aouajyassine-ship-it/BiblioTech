@@ -1,10 +1,10 @@
-
+-- utiliser la base de donnée
 USE mediatheque;
 
--- Ajouter les categories
+-- ajouter les categories
 INSERT INTO categories (id_categorie, nom) VALUES (1, 'science'),(2, 'histoire'),(3, 'informatique');
 
--- Ajouter les ouvrages
+-- ajouter les ouvrages
 INSERT INTO ouvrages (id_ouvrage, titre, auteur, date_publication) VALUES (1, 'L Alchimiste', 'Paulo Coelho', '1988-01-01'),
 (2, 'Le Petit Prince', 'Antoine de Saint-Exupery', '1943-04-06'),
 (3, '1984', 'George Orwell', '1949-06-08'),
@@ -26,7 +26,7 @@ INSERT INTO ouvrages (id_ouvrage, titre, auteur, date_publication) VALUES (1, 'L
 (19, 'Une histoire du temps', 'Stephen Hawking', '1988-01-01'),
 (20, 'Le Rouge et le Noir', 'Stendhal', '1830-11-13');
 
--- Ajouter les adherents
+-- ajouter les adherents
 INSERT INTO adherents (id_adherent, nom, prenom, email) VALUES
 (1, 'Aouaj', 'Yassine', 'yassine@test.com'),
 (2, 'Alaoui', 'Mohamed', 'mohamed@test.com'),
@@ -39,7 +39,7 @@ INSERT INTO adherents (id_adherent, nom, prenom, email) VALUES
 (9, 'Mansouri', 'Imane', 'imane@test.com'),
 (10, 'Rami', 'Hamza', 'hamza@test.com');
 
--- Associer les ouvrages aux categories
+-- associer les ouvrages aux categories
 INSERT INTO ouvrage_categories (id_ouvrage, id_categorie) VALUES
 (1, 1),
 (2, 1),
@@ -57,7 +57,7 @@ INSERT INTO ouvrage_categories (id_ouvrage, id_categorie) VALUES
 (14, 1),
 (15, 1);
 
--- Ajouter les prets
+-- ajouter les prets
 INSERT INTO prets (id_pret,date_emprunt,date_retour_prevue,date_retour_effective,id_adherent,id_ouvrage) VALUES
 (1, '2026-11-01', '2026-11-15', '2026-11-14', 1, 1),
 (2, '2026-11-02', '2026-11-16', '2026-11-16', 2, 2),
@@ -75,20 +75,20 @@ INSERT INTO prets (id_pret,date_emprunt,date_retour_prevue,date_retour_effective
 (14, '2026-11-14', '2026-11-28', '2026-11-27', 4, 14),
 (15, '2026-11-15', '2026-11-29', '2026-12-02', 5, 15);
 
--- Verifier les retards de retour
+-- verifier les retards de retour
 SELECT * FROM prets WHERE date_retour_effective > date_retour_prevue;
 
--- Afficher les livres retournes
+-- afficher les livres retournes
 SELECT * FROM prets WHERE date_retour_effective IS NOT NULL;
 
--- Verifier les donnees orphelines dans les prets (adherents)
+-- verifier les donnees orphelines dans les prets (adherents)
 SELECT prets.id_adherent, adherents.id_adherent FROM prets LEFT JOIN adherents ON prets.id_adherent = adherents.id_adherent WHERE adherents.id_adherent IS NULL;
 
---Verifier les donnees orphelines dans les prets (ouvrages)
+--verifier les donnees orphelines dans les prets (ouvrages)
 SELECT prets.id_ouvrage, ouvrages.id_ouvrage FROM prets LEFT JOIN ouvrages ON prets.id_ouvrage = ouvrages.id_ouvrage WHERE ouvrages.id_ouvrage IS NULL;
 
--- Verifier les donnees orphelines dans ouvrage_categories (categories)
+-- verifier les donnees orphelines dans ouvrage_categories (categories)
 SELECT ouvrage_categories.id_categorie, categories.id_categorie FROM ouvrage_categories LEFT JOIN categories ON ouvrage_categories.id_categorie = categories.id_categorie WHERE categories.id_categorie IS NULL;
 
--- Verifier les donnees orphelines dans ouvrage_categories (ouvrages)
+-- verifier les donnees orphelines dans ouvrage_categories (ouvrages)
 SELECT ouvrage_categories.id_ouvrage, ouvrages.id_ouvrage FROM ouvrage_categories LEFT JOIN ouvrages ON ouvrage_categories.id_ouvrage = ouvrages.id_ouvrage WHERE ouvrages.id_ouvrage IS NULL;
