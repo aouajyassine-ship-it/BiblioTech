@@ -21,3 +21,6 @@ SELECT adherents.nom, adherents.prenom, COUNT(*) AS nombre_prets FROM prets INNE
 
 -- Afficher les ouvrages avec leurs catégories
 SELECT ouvrages.titre, categories.nom FROM ouvrages INNER JOIN ouvrage_categories ON ouvrages.id_ouvrage = ouvrage_categories.id_ouvrage INNER JOIN categories ON ouvrage_categories.id_categorie = categories.id_categorie
+
+-- Utilise WHERE, ORDER BY et LIMIT pour les listes
+SELECT * FROM ouvrages WHERE id_ouvrage > 5 ORDER BY titre ASC LIMIT 5
