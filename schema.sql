@@ -36,4 +36,9 @@ CREATE TABLE ouvrage_categories(
     Foreign key(id_categorie) references categories(id_categorie) ON DELETE CASCADE
 );
 
+-- TEST 1 : Vérifier la suppression d'un adhérent avec un prêt
 
+SELECT adherents.id_adherent, adherents.nom, adherents.prenom FROM adherents INNER JOIN prets ON adherents.id_adherent = prets.id_adherent LIMIT 1
+
+-- TEST 2 : Ajouter une valeur par défaut à date_retour_effective
+ALTER TABLE prets MODIFY date_retour_effective DATE DEFAULT NULL;
